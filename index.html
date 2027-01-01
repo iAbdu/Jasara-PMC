@@ -1,15 +1,636 @@
-JASARA PMC Interview Prep
-Program Manager – Execution (مدير برامج - التنفيذ) • Riyadh
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasara Interview Prep Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #ccfbf1;
+      --accent-text: #115e59;
+    }
 
-🌙 Dark Mode
-Preparation Progress
-0 / 0 (0%)
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-muted: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --accent-text: #5eead4;
+    }
 
-Reset Progress
-All
-Company Research
-Flagship Projects
-Behavioral (STAR)
-Execution & Technical
-Questions to Ask
-Prepared for Abdu Ali Ojaybi • Sources: jasarapmc.com, pif.gov.sa, and public Vision 2030 updates (2026). Progress & theme are saved locally in your browser.
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .muted-box {
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .accent-bg {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .accent-bg:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .accent-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .accordion-content {
+      display: none;
+    }
+
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+
+    .accordion-item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    input, textarea, select {
+      background-color: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--surface) 88%, transparent); border-color: var(--border);">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl accent-bg flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">
+          J
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Jasara Interview Prep</h1>
+          <p class="text-xs text-muted truncate">Program Delivery • Vision 2030 • Q&A & Tools</p>
+        </div>
+      </div>
+
+      <!-- Light/Dark Theme Toggle -->
+      <button id="themeToggle" type="button" aria-label="Toggle light and dark theme"
+        class="p-2.5 rounded-xl card flex items-center gap-2 text-sm font-medium shrink-0 active:scale-95 transition">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel" class="hidden sm:inline">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-5 pb-20 space-y-6">
+
+    <!-- Overview Hero -->
+    <section class="card rounded-2xl p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full accent-pill">
+            Ready for Interview
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Master your Jasara interview</h2>
+          <p class="text-sm text-muted leading-relaxed">
+            Focused on Jasara Program Management Company (PIF, Aramco & Jacobs JV) — covering stakeholder alignment, KPI governance, risk mitigation, and Vision 2030 mega-projects.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 sm:w-52 shrink-0">
+          <div class="muted-box rounded-xl p-3 text-center">
+            <div id="statProgress" class="text-xl font-bold">0%</div>
+            <div class="text-xs text-muted">Checklist</div>
+          </div>
+          <div class="muted-box rounded-xl p-3 text-center">
+            <div id="statQuestions" class="text-xl font-bold">8</div>
+            <div class="text-xs text-muted">Key Q&As</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Prep sections">
+      <button type="button" data-tab="qa" class="tab-btn active px-4 py-2.5 rounded-xl card text-sm font-semibold whitespace-nowrap transition">
+        Q&A Bank
+      </button>
+      <button type="button" data-tab="star" class="tab-btn px-4 py-2.5 rounded-xl card text-sm font-semibold whitespace-nowrap transition">
+        STAR Builder
+      </button>
+      <button type="button" data-tab="timer" class="tab-btn px-4 py-2.5 rounded-xl card text-sm font-semibold whitespace-nowrap transition">
+        Practice Timer
+      </button>
+      <button type="button" data-tab="checklist" class="tab-btn px-4 py-2.5 rounded-xl card text-sm font-semibold whitespace-nowrap transition">
+        Checklist
+      </button>
+    </nav>
+
+    <!-- TAB 1: Q&A BANK -->
+    <section id="tab-qa" class="tab-panel space-y-4">
+      <!-- Search & Filter -->
+      <div class="card rounded-2xl p-4 space-y-3">
+        <input id="searchInput" type="search" placeholder="Search questions, keywords, or answers..."
+          class="w-full px-4 py-2.5 rounded-xl text-sm" />
+        <div class="flex flex-wrap gap-2" id="categoryFilters">
+          <button type="button" data-cat="All" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold accent-bg">All</button>
+          <button type="button" data-cat="Company Fit" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold muted-box">Company Fit</button>
+          <button type="button" data-cat="Technical" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold muted-box">Technical</button>
+          <button type="button" data-cat="Behavioral" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold muted-box">Behavioral</button>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="qaList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: STAR BUILDER -->
+    <section id="tab-star" class="tab-panel hidden space-y-4">
+      <div class="card rounded-2xl p-5 space-y-4">
+        <div>
+          <h3 class="text-lg font-bold">STAR Story Builder</h3>
+          <p class="text-sm text-muted">Draft a crisp 2-minute answer. Your draft saves automatically on this device.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="starTitle" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Story Title / Question</label>
+            <input id="starTitle" type="text" placeholder="e.g., Recovering a delayed milestone across 3 teams"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label for="starS" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">S — Situation (Context)</label>
+            <textarea id="starS" rows="2" placeholder="Briefly set the scene, scope, and stakes..."
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          </div>
+          <div>
+            <label for="starT" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">T — Task (Your Responsibility)</label>
+            <textarea id="starT" rows="2" placeholder="What specific challenge or KPI were you responsible for?"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          </div>
+          <div>
+            <label for="starA" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">A — Action (What You Did)</label>
+            <textarea id="starA" rows="3" placeholder="Focus on 'I' statements, governance, tools, and stakeholder steps..."
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          </div>
+          <div>
+            <label for="starR" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">R — Result (Measurable Impact)</label>
+            <textarea id="starR" rows="2" placeholder="Quantify the outcome (%, days saved, budget protected)..."
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button id="copyStarBtn" type="button" class="accent-bg px-4 py-2.5 rounded-xl text-sm font-semibold active:scale-95 transition">
+            Copy Story
+          </button>
+          <button id="clearStarBtn" type="button" class="muted-box px-4 py-2.5 rounded-xl text-sm font-semibold active:scale-95 transition">
+            Clear Fields
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRACTICE TIMER -->
+    <section id="tab-timer" class="tab-panel hidden space-y-4">
+      <div class="card rounded-2xl p-6 text-center space-y-5">
+        <div>
+          <h3 class="text-lg font-bold">Answer Pace Timer</h3>
+          <p class="text-sm text-muted">Keep most interview answers crisp between 90 and 120 seconds.</p>
+        </div>
+
+        <div id="timerDisplay" class="text-6xl font-extrabold tracking-tight tabular-nums py-2">
+          02:00
+        </div>
+
+        <div class="flex justify-center gap-2">
+          <button type="button" data-sec="60" class="preset-btn muted-box px-3.5 py-2 rounded-xl text-xs font-semibold">1 min</button>
+          <button type="button" data-sec="120" class="preset-btn accent-pill px-3.5 py-2 rounded-xl text-xs font-semibold">2 min</button>
+          <button type="button" data-sec="180" class="preset-btn muted-box px-3.5 py-2 rounded-xl text-xs font-semibold">3 min</button>
+        </div>
+
+        <div class="flex justify-center gap-3 pt-2">
+          <button id="timerStart" type="button" class="accent-bg px-6 py-3 rounded-xl text-sm font-semibold min-w-[110px] active:scale-95 transition">
+            Start
+          </button>
+          <button id="timerReset" type="button" class="muted-box px-6 py-3 rounded-xl text-sm font-semibold min-w-[110px] active:scale-95 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-4">
+      <div class="card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold">Pre-Interview Checklist</h3>
+            <p class="text-sm text-muted">Track your final preparation steps.</p>
+          </div>
+          <span id="checklistBadge" class="accent-pill text-xs font-bold px-3 py-1 rounded-full">0 / 7</span>
+        </div>
+
+        <div id="checklistItems" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Message -->
+  <div id="toast" class="px-4 py-2.5 rounded-xl accent-bg text-sm font-semibold shadow-lg pointer-events-none">
+    Copied!
+  </div>
+
+  <script>
+    // --- THEME MANAGEMENT ---
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      try {
+        localStorage.setItem('jasara_theme', theme);
+      } catch (e) {}
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem('jasara_theme'); } catch (e) { return null; }
+    })();
+    applyTheme(savedTheme || 'light');
+
+    themeToggle.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+
+    // --- TOAST HELPER ---
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    // --- TAB NAVIGATION ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // --- Q&A DATA & RENDERING ---
+    const qaData = [
+      {
+        category: 'Company Fit',
+        question: 'Why do you want to join Jasara Program Management Company?',
+        answer: 'Jasara combines the backing of PIF, Saudi Aramco, and Jacobs to deliver complex Vision 2030 infrastructure and transformation programs. I want to contribute to that scale of national impact while working inside a world-class PMO environment that values governance, capability building, and measurable delivery.'
+      },
+      {
+        category: 'Company Fit',
+        question: 'How do you align your daily work with Vision 2030 goals?',
+        answer: 'I connect project KPIs directly to strategic outcomes—whether that means accelerating delivery timelines, improving localization and knowledge transfer, optimizing capital spend, or maintaining strict quality and safety standards that support sustainable growth.'
+      },
+      {
+        category: 'Technical',
+        question: 'How do you manage a critical path delay without sacrificing quality?',
+        answer: 'First, I isolate the root cause and quantify the downstream schedule impact. Next, I run fast-tracking or crashing options with key workstream leads, re-sequence non-dependent activities, and escalate trade-offs transparently with a clear recommendation—never compromising QA/QC or HSE gates.'
+      },
+      {
+        category: 'Technical',
+        question: 'What dashboards or KPIs do you prioritize for executive reporting?',
+        answer: 'I focus on decision-ready metrics: schedule variance (SPI), cost performance (CPI), milestone burn-up, top 5 risks with mitigation owners, and pending decisions requiring executive clearance. Executives need exceptions, trends, and recommended actions—not raw spreadsheets.'
+      },
+      {
+        category: 'Technical',
+        question: 'How do you run an effective risk register review?',
+        answer: 'I keep reviews action-oriented: validate probability and impact scores, confirm a single accountable owner per high-severity risk, track specific mitigation trigger dates, and retire closed items quickly so the team stays focused on real exposure.'
+      },
+      {
+        category: 'Behavioral',
+        question: 'Tell me about a time you handled conflicting stakeholder priorities.',
+        answer: 'Use STAR: Explain the competing objectives (e.g., speed vs. scope vs. budget), how you facilitated a structured alignment session using objective criteria and data, secured documented sign-off on trade-offs, and maintained trust across both teams.'
+      },
+      {
+        category: 'Behavioral',
+        question: 'Describe how you build capability within a diverse, multi-national team.',
+        answer: 'I establish clear roles, shared reporting templates, and a respectful feedback cadence. Pairing junior local talent with experienced specialists on live deliverables accelerates knowledge transfer and strengthens overall program resilience.'
+      },
+      {
+        category: 'Behavioral',
+        question: 'What is a smart question to ask the interviewer at the end?',
+        answer: 'Ask: "What does success look like in the first 90 days for this role, and which current delivery bottleneck would you most like this person to help unblock?"'
+      }
+    ];
+
+    let activeCategory = 'All';
+    const qaList = document.getElementById('qaList');
+    const searchInput = document.getElementById('searchInput');
+    const catBtns = document.querySelectorAll('.cat-btn');
+
+    function renderQA() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = qaData.filter(item => {
+        const matchCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchText = !q ||
+          item.question.toLowerCase().includes(q) ||
+          item.answer.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      document.getElementById('statQuestions').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        qaList.innerHTML = `<div class="card rounded-2xl p-6 text-center text-sm text-muted">No matching questions found. Try another keyword.</div>`;
+        return;
+      }
+
+      qaList.innerHTML = filtered.map((item, idx) => `
+        <article class="accordion-item card rounded-2xl overflow-hidden ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="accordion-trigger w-full text-left p-4 flex items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full accent-pill">${item.category}</span>
+              <h4 class="text-sm sm:text-base font-semibold leading-snug">${item.question}</h4>
+            </div>
+            <svg class="chevron w-5 h-5 shrink-0 mt-1 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content px-4 pb-4 pt-1 border-t" style="border-color: var(--border);">
+            <p class="text-sm text-muted leading-relaxed pt-2">${item.answer}</p>
+            <button type="button" data-copy="${encodeURIComponent(item.answer)}"
+              class="copy-qa-btn mt-3 inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg muted-box active:scale-95 transition">
+              Copy Answer
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          trigger.closest('.accordion-item').classList.toggle('open');
+        });
+      });
+
+      document.querySelectorAll('.copy-qa-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText(decodeURIComponent(btn.getAttribute('data-copy')));
+        });
+      });
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard!');
+      } catch (e) {
+        showToast('Press and hold to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-cat');
+        catBtns.forEach(b => {
+          b.className = b === btn
+            ? 'cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold accent-bg'
+            : 'cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold muted-box';
+        });
+        renderQA();
+      });
+    });
+
+    searchInput.addEventListener('input', renderQA);
+    renderQA();
+
+    // --- STAR BUILDER (LOCAL STORAGE) ---
+    const starFields = ['starTitle', 'starS', 'starT', 'starA', 'starR'];
+    starFields.forEach(id => {
+      const el = document.getElementById(id);
+      try {
+        const saved = localStorage.getItem('jasara_' + id);
+        if (saved) el.value = saved;
+      } catch (e) {}
+      el.addEventListener('input', () => {
+        try { localStorage.setItem('jasara_' + id, el.value); } catch (e) {}
+      });
+    });
+
+    document.getElementById('copyStarBtn').addEventListener('click', () => {
+      const title = document.getElementById('starTitle').value.trim() || 'STAR Story';
+      const s = document.getElementById('starS').value.trim();
+      const t = document.getElementById('starT').value.trim();
+      const a = document.getElementById('starA').value.trim();
+      const r = document.getElementById('starR').value.trim();
+      const output = `${title}\n\nSituation: ${s}\nTask: ${t}\nAction: ${a}\nResult: ${r}`;
+      copyText(output);
+    });
+
+    document.getElementById('clearStarBtn').addEventListener('click', () => {
+      starFields.forEach(id => {
+        document.getElementById(id).value = '';
+        try { localStorage.removeItem('jasara_' + id); } catch (e) {}
+      });
+      showToast('Draft cleared');
+    });
+
+    // --- PRACTICE TIMER ---
+    let timerSeconds = 120;
+    let remaining = 120;
+    let intervalId = null;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerStartBtn = document.getElementById('timerStart');
+
+    function updateTimerUI() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      timerDisplay.textContent = `${m}:${s}`;
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearInterval(intervalId);
+        intervalId = null;
+        timerStartBtn.textContent = 'Start';
+        timerSeconds = parseInt(btn.getAttribute('data-sec'), 10);
+        remaining = timerSeconds;
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.className = b === btn
+            ? 'preset-btn accent-pill px-3.5 py-2 rounded-xl text-xs font-semibold'
+            : 'preset-btn muted-box px-3.5 py-2 rounded-xl text-xs font-semibold';
+        });
+        updateTimerUI();
+      });
+    });
+
+    timerStartBtn.addEventListener('click', () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        timerStartBtn.textContent = 'Resume';
+        return;
+      }
+      if (remaining <= 0) remaining = timerSeconds;
+      timerStartBtn.textContent = 'Pause';
+      intervalId = setInterval(() => {
+        remaining -= 1;
+        updateTimerUI();
+        if (remaining <= 0) {
+          clearInterval(intervalId);
+          intervalId = null;
+          timerStartBtn.textContent = 'Start';
+          showToast('Time is up!');
+        }
+      }, 1000);
+    });
+
+    document.getElementById('timerReset').addEventListener('click', () => {
+      clearInterval(intervalId);
+      intervalId = null;
+      remaining = timerSeconds;
+      timerStartBtn.textContent = 'Start';
+      updateTimerUI();
+    });
+
+    // --- CHECKLIST ---
+    const checklistData = [
+      'Review Jasara JV background (PIF, Aramco, Jacobs)',
+      'Align your past achievements with Vision 2030 impact',
+      'Prepare 3 quantified STAR stories',
+      'Review KPIs: SPI, CPI, risk register, and stakeholder cadence',
+      'Test audio, camera, and lighting 15 minutes early',
+      'Prepare 2 thoughtful questions for the interviewer',
+      'Keep your CV and job description open for quick reference'
+    ];
+
+    let checkedState = (() => {
+      try {
+        return JSON.parse(localStorage.getItem('jasara_checklist')) || [];
+      } catch (e) {
+        return [];
+      }
+    })();
+
+    const checklistContainer = document.getElementById('checklistItems');
+
+    function renderChecklist() {
+      const count = checkedState.filter(Boolean).length;
+      const pct = Math.round((count / checklistData.length) * 100);
+      document.getElementById('checklistBadge').textContent = `${count} / ${checklistData.length}`;
+      document.getElementById('statProgress').textContent = `${pct}%`;
+
+      checklistContainer.innerHTML = checklistData.map((label, i) => {
+        const isDone = Boolean(checkedState[i]);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl muted-box cursor-pointer select-none transition">
+            <input type="checkbox" data-idx="${i}" ${isDone ? 'checked' : ''}
+              class="mt-0.5 w-4 h-4 rounded accent-teal-600 shrink-0" />
+            <span class="text-sm ${isDone ? 'line-through text-muted' : ''}">${label}</span>
+          </label>
+        `;
+      }).join('');
+
+      checklistContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const idx = parseInt(cb.getAttribute('data-idx'), 10);
+          checkedState[idx] = cb.checked;
+          try {
+            localStorage.setItem('jasara_checklist', JSON.stringify(checkedState));
+          } catch (e) {}
+          renderChecklist();
+        });
+      });
+    }
+
+    renderChecklist();
+  </script>
+</body>
+</html>
